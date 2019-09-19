@@ -3,11 +3,10 @@
 ### DIFS (Data Infra File System)
 
 > NDN based Object Storage
->> segments are stored on file storage
 
->> content is retrieved through key-value storage which file storage has been stored
-
->> DIFS = DIFS file storage + DIFS Key/Value storage
+- segments are stored on file storage
+- content is retrieved through key-value storage which file storage has been stored
+- DIFS = DIFS file storage + DIFS Key/Value storage
 
 #### DIFS File Storage
 
