@@ -1,6 +1,6 @@
 ### Sequence
 
-#### insert
+#### [insert]
 
 - producer send interest to DIFS storage
   - interest: /repo/{insert}/a.com/izone.mp4
@@ -59,7 +59,7 @@
       |                                            |
 ```
 
-#### search key-value storage
+#### [search key-value storage]
 
 - stored DIFS file storage find DIFS K/V storage
 - each DIFS storage has its own hash value range
@@ -134,7 +134,7 @@ find K/V store: compare hashing result with the storage range
       |                                            |
 ```
 
-#### get
+#### [get]
 
 - consumer send interest to DIFS storage
   - interest: /repo/{get}/a.com/izone.mp4
@@ -201,3 +201,10 @@ intestst: /storage01/contents/a.com/izone.mp4/#end            |
      |<-------------------------------------------------------|
      |                  |                  |                  |
 ```
+
+#### [delete]
+
+- producer send interest to DIFS storage
+  - interest: /repo/{delete}/a.com/izone.mp4
+  - DIFS command: new command
+  - based repo-ng command
