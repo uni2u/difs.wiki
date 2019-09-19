@@ -4,9 +4,9 @@
 
 - [introduce](https://github.com/uni2u/difs/wiki/introduce)
 
-#### sequence
+#### DIFS sequence
 
-- [DIFS sequence](https://github.com/uni2u/difs/wiki/difs_sequence)
+- [sequence](https://github.com/uni2u/difs/wiki/difs_sequence)
 
 ### Reference
 
