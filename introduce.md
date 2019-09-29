@@ -76,20 +76,21 @@
 ``` json
 {
   "info": {
+    "name": "content name",
     "parents_info": "hash_value",
     "root_info": "hash_value",
-    "vershin_info": "integer"
+    "version_info": "integer"
   },
   "storages": [
     {
-      "sotrage_name": "storage name",
+      "storage_name": "storage name",
       "segment": {
         "start_num": "integer",
         "end_num": "integer"
       }
     },
     {
-      "sotrage_name": "storage name",
+      "sotoage_name": "storage name",
       "segment": {
         "start_num": "integer",
         "end_num": "integer"
