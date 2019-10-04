@@ -40,6 +40,8 @@
 ```
 
 - info file example (like manifest)
+  - This file is first packet
+  - The response of a request from KeyValue Storage
 
 ```json
 {
@@ -49,7 +51,7 @@
     "start_num": "integer",
     "end_num": "integer"
   },
-  "rename": "stored storage name"
+  "sotoage_name": "stored storage name"
 }
 ```
 
@@ -71,7 +73,9 @@
 ```
 
 
-- manifest file example 
+- manifest file example
+  - This file is first packet
+  - The response of a request from consumer
 
 ``` json
 {
