@@ -45,13 +45,20 @@
 
 ```json
 {
-  "name": "content name",
-  "hash": "content name hashing result",
-  "segment": {
-    "start_num": "integer",
-    "end_num": "integer"
+  "info": {
+    "name": "content_name",
+    "hash": "hash_value",
+    "version_info": "integer"
   },
-  "sotoage_name": "stored storage name"
+  "storages": [
+    {
+      "storage_name": "storage prefix",
+      "segment": {
+        "start_num": "integer",
+        "end_num": "integer"
+      }
+    }
+  ]
 }
 ```
 
@@ -80,21 +87,20 @@
 ``` json
 {
   "info": {
-    "name": "content name",
-    "parents_info": "hash_value",
-    "root_info": "hash_value",
+    "name": "content_name",
+    "hash": "hash_value",
     "version_info": "integer"
   },
   "storages": [
     {
-      "storage_name": "storage name",
+      "storage_name": "storage prefix",
       "segment": {
         "start_num": "integer",
         "end_num": "integer"
       }
     },
     {
-      "sotoage_name": "storage name",
+      "storage_name": "storage prefix",
       "segment": {
         "start_num": "integer",
         "end_num": "integer"
