@@ -14,6 +14,7 @@
 - [manifest]
   - [NDNizing Existing Applications: Research Issues and Experiences] https://conferences.sigcomm.org/acm-icn/2018/proceedings/icn18-final54.pdf
   - [embedded manifest] https://named-data.net/wp-content/uploads/2014/09/ndn-tr-25-manifest-embedding.pdf
+  - [CCN and NDN Terminology draft-irtf-icnrg-terminology-01] https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01
 
 #### Directory Structure
 
