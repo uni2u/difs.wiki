@@ -45,7 +45,8 @@
   "info": {
     "name": "content_name",
     "hash": "hash_value",
-    "version_info": "integer"
+    "version_info": "integer",
+    "segment": "integer"
   }
 }
 ```
