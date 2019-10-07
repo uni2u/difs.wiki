@@ -8,6 +8,8 @@
 - [repo-ng wiki] https://redmine.named-data.net/projects/repo-ng/wiki
 - [git book] https://git-scm.com/book/ko/v2
 - [cassandra ring] https://meetup.toast.com/posts/58
+- [manifest: NDNizing Existing Applications: Research Issues and Experiences] https://conferences.sigcomm.org/acm-icn/2018/proceedings/icn18-final54.pdf
+- [manifest: embedded manifest] https://named-data.net/wp-content/uploads/2014/09/ndn-tr-25-manifest-embedding.pdf
 
 #### Directory Structure
 
