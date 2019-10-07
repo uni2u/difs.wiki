@@ -135,8 +135,7 @@ find K/V store: compare hashing result with the storage range
 ### [get]
 
 - consumer send interest to DIFS storage
-  - interest: /repo/{get}/a.com/izone.mp4
-  - DIFS command: new command
+  - interest: /a.com/izone.mp4
   - based repo-ng command
 - requested DIFS storage hashes the content name
   - hashing: content name (/a.com/izone.mp4)
@@ -158,7 +157,7 @@ find K/V store: compare hashing result with the storage range
 |          |     |            |     | K/VStorage |     |File Storage|
 +----------+     +------------+     +------------+     +------------+
      |                  |                  |                  |
-intestst: /repo/{get}/a.com/izone.mp4      |                  |
+intestst: /a.com/izone.mp4                 |                  |
      |----------------->|                  |                  |
      |                  |---+              |                  |
      |                  |   |              |                  |
