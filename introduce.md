@@ -14,6 +14,7 @@
 
 ```
                                                           + contents
+                                                            - manifest
                                                             - segment01
                                                             - segment02
                                                             - ...
@@ -25,6 +26,7 @@
       |               |               |                      |
 (/storage01)    (/storage02)    (/storage03)    ...    (/storageXX)
                                                          + stored segments
+                                                           - manifest
                                                            - segment01
                                                            - segment02
                                                            - ...
@@ -32,11 +34,6 @@
                                                          + contents_name hashing
                                                            - find key-value store
                                                            - create key-value request
-                                                         + create info
-                                                           - content_name
-                                                           - content_name hashing
-                                                           - segments
-                                                           - rename
 ```
 
 - info file example (like manifest)
