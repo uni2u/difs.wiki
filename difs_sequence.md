@@ -9,7 +9,7 @@
   - create info (like manifest) file
     - name: /a.com/izone.mp4
     - hash: hashing result (/a.com/izone.mp4)
-    - segment: start/end num
+    - segment: num
 - DIFS file storage
   - each storage have a name (/storage01)
   - store segments
@@ -25,7 +25,7 @@
       | create info (manifest)                     |
       |   name: /a.com/izone.mp4                   |
       |   hash: hashing result (/a.com/izone.mp4)  |
-      |   segment: start/end num                   |
+      |   segment: total num                       |
       |   |                                        |
       |<--+                                        |
       |                                            |
