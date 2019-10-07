@@ -49,16 +49,7 @@
     "name": "content_name",
     "hash": "hash_value",
     "version_info": "integer"
-  },
-  "storages": [
-    {
-      "storage_name": "storage prefix",
-      "segment": {
-        "start_num": "integer",
-        "end_num": "integer"
-      }
-    }
-  ]
+  }
 }
 ```
 
