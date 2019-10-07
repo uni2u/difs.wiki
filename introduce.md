@@ -37,6 +37,7 @@
 ```
 
 - info file example (like manifest)
+  - Producer create manifest file
   - This file is first packet
   - The response of a request from KeyValue Storage
 
