@@ -6,20 +6,28 @@
   - interest: /repo/{insert}/a.com/izone.mp4
   - producer: create data
   - using repo-ng command
+  - create info (like manifest) file
+    - name: /a.com/izone.mp4
+    - hash: hashing result (/a.com/izone.mp4)
+    - segment: start/end num
 - DIFS file storage
   - each storage have a name (/storage01)
   - store segments
     - ex) /storage01/#1 -> stored segment prefix
-  - create info (like manifest) file
-    - name: /a.com/izone.mp4
-    - hash: hashing result (/a.com/izone.mp4)
-    - segments: start/end num
-    - rename: /storage01/contents
 
 ```
 +----------+                                +------------+
 | producer |                                | /storage01 |
 +----------+                                +------------+
+      |                                            |
+      |---+                                        |
+      |   |                                        |
+      | create info (manifest)                     |
+      |   name: /a.com/izone.mp4                   |
+      |   hash: hashing result (/a.com/izone.mp4)  |
+      |   segment: start/end num                   |
+      |   |                                        |
+      |<--+                                        |
       |                                            |
       |  interest: /repo/{insert}/a.com/izone.mp4  |
       |------------------------------------------->|
@@ -46,16 +54,6 @@
       |<-------------------------------------------|
       |          response data: segment#end        |
       |------------------------------------------->|
-      ~                                            ~
-      |                                            |---+
-      |                                            |   |
-      |                                  create info (manifest)
-      |                                    name: /a.com/izone.mp4
-      |                                    hash: hashing result (/a.com/izone.mp4)
-      |                                    segments: start/end num
-      |                                    rename: /storage01/contents
-      |                                            |   |
-      |                                            |<--+
       |                                            |
 ```
 
