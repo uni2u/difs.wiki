@@ -180,21 +180,20 @@ find K/V store: compare hashing result with the storage range
 ### [get]
 
 - consumer send interest to DIFS storage
-  - interest: /a.com/izone.mp4
   - based repo-ng command
+  - interest: `/a.com/izone.mp4` or `$ndngetfile <command> ndn-name`
 - requested DIFS storage hashes the content name
   - hashing: content name (/a.com/izone.mp4)
   - find DIFS K/V storage: hashing result (who has hash range)
   - send interest to K/V storage
     - interest: /{find storage name}/{fetch}/{hashing result}
-    - DIFS command: new command
     - response: manifest (Key: hashing result, Value: manifest)
   - delivers manifest files to consumer
 - consumer received manifest file
   - who stored data (rename prefix)
   - number of segments
 - consumer send interest to DIFS file storage
-  - interest: /storage01/contents/a.com/izone.mp4/#01
+  - interest: `/storage01/contents/a.com/izone.mp4/#01`
     
 ```
 +----------+     +------------+     +------------+     +------------+
