@@ -245,6 +245,5 @@ interest: /storage01/contents/a.com/izone.mp4/#end            |
 #### [delete]
 
 - producer send interest to DIFS storage
-  - interest: /repo/{delete}/a.com/izone.mp4
-  - DIFS command: new command
   - based repo-ng command
+  - interest: `/repo/{delete}/a.com/izone.mp4`
