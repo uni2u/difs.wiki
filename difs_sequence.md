@@ -3,13 +3,22 @@
 ### [insert]
 
 - producer send interest to DIFS storage
-  - interest: /repo/{insert}/a.com/izone.mp4
-  - producer: create data
   - using repo-ng command
+  - interest: `/repo/{insert}/a.com/izone.mp4` or `$ndnputfile <command> ndn-name filename`
+  - producer: create data and manifest
   - create info (like manifest) file
-    - name: /a.com/izone.mp4
-    - hash: hashing result (/a.com/izone.mp4)
-    - segment: num
+
+```
+{
+  "info": {
+    "name": "content_name",
+    "hash": "hash_value",
+    "version_info": "integer",
+    "segment": "integer"
+  }
+}
+```
+
 - DIFS file storage
   - each storage have a name (/storage01)
   - store segments
@@ -25,6 +34,7 @@
       | create info (manifest)                     |
       |   name: /a.com/izone.mp4                   |
       |   hash: hashing result (/a.com/izone.mp4)  |
+      |   version: version num                     |
       |   segment: total num                       |
       |   |                                        |
       |<--+                                        |
@@ -37,8 +47,13 @@
       |                                            |
       |         interest: /a.com/izone.mp4         |
       |<-------------------------------------------|
-      |      response data: manifest or segment    |
+      |      response data: manifest               |
       |------------------------------------------->|
+      |                                            |---+
+      |                                            |   |
+      |                                            | check manifest
+      |                                            |   |
+      |                                            |<--+
       |       interest: /a.com/izone.mp4/#01       |
       |<-------------------------------------------|
       |          response data: segment#01         |
@@ -76,6 +91,33 @@
     - store info: who stored data (/storage01/contents)
     - segments info: segment start/end number
     - you can see: manifest file example (SECTION: DIFS Key-Value Storage)
+
+```
+{
+  "info": {
+    "name": "content_name",
+    "hash": "hash_value",
+    "version_info": "integer"
+  },
+  "storages": [
+    {
+      "storage_name": "storage prefix",
+      "segment": {
+        "start_num": "integer",
+        "end_num": "integer"
+      }
+    },
+    {
+      "storage_name": "storage prefix",
+      "segment": {
+        "start_num": "integer",
+        "end_num": "integer"
+      }
+    }
+  ]
+}
+```
+
   - insert K/V
     - Key: hashing result (/a.com/izone.mp4)
     - Value: manifest file
@@ -107,9 +149,13 @@ find K/V store: compare hashing result with the storage range
       |                   200 OK                   |
       |<-------------------------------------------|
       |                                            |
-      |  interest: /storage01/{info}/a.com/izone.mp4
+      |  interest: /storage01/a.com/izone.mp4      |
       |<-------------------------------------------|
-      |            response data: info             |
+      |            response data: manifest         |
+      |------------------------------------------->|
+      |  interest: /storage01/a.com/izone.mp4/#01  |
+      |<-------------------------------------------|
+      |            response data: segment          |
       |------------------------------------------->|
       |                                            |
       ~                                            ~
@@ -185,14 +231,14 @@ receive manifest file                                         |
      |                  |                  |                  |
      ~                  ~                  ~                  ~
      |                  |                  |                  |
-intestst: /storage01/contents/a.com/izone.mp4/#01             |
+interest: /storage01/contents/a.com/izone.mp4/#01             |
      |------------------------------------------------------->|
      |                response data: segment#01               |
      |<-------------------------------------------------------|
      |                  |                  |                  |
      ~                  ~                  ~                  ~
      |                  |                  |                  |
-intestst: /storage01/contents/a.com/izone.mp4/#end            |
+interest: /storage01/contents/a.com/izone.mp4/#end            |
      |------------------------------------------------------->|
      |                response data: segment#end              |
      |<-------------------------------------------------------|
