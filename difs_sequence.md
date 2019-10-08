@@ -41,7 +41,6 @@
       |                                            |
       |  interest: /repo/{insert}/a.com/izone.mp4  |
       |------------------------------------------->|
-      |                                            |
       |               state: 200 OK                |
       |<-------------------------------------------|
       |                                            |
@@ -213,7 +212,6 @@ intestst: /a.com/izone.mp4                 |                  |
      |                  |                  |                  |
      |    interest: /{find storage}/{fetch}/{hashing result}  |
      |                  |----------------->|                  |
-     |                  |                  |                  |
      |           response: manifest (key: hashing result)     |
      |                  |<-----------------|                  |
     response: manifest (delivery)          |                  |
