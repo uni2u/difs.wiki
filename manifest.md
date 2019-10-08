@@ -4,7 +4,7 @@
 
 #### 정의
 
-우선 [draft-irtf-icnrg-terminology-01](https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01) 에 정의된 내용을 살펴보면 다음과 같다.
+우선 [draft-irtf-icnrg-terminology-01](https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01) 및 [File-Like ICN Collection (FLIC) draft-irtf-icnrg-flic-01](https://tools.ietf.org/html/draft-irtf-icnrg-flic-01) 에 정의된 내용을 살펴보면 다음과 같다.
 
 > *Manifest*:
 >
@@ -23,7 +23,11 @@
     - 내부 링크에서 참조하는 각 데이터 패킷에 대한 서명 검증 비용을 줄이는 이점
   - 일반적으로 연결된 각 데이터 패킷의 크기 (바이트) 및 연결된 데이터 패킷에 포함 된 모든 데이터의 암호화 해시 다이제스트와 같은 추가 메타 데이터 포함
 
-#### use case
+### Why manifest
+
+현재 manifest 성능 및 활용성을 볼 수 있는 논문인 [Preventing information leakage in NDN with name and flow filters](https://hal.univ-lorraine.fr/tel-02094910/document) 을 참조할 수 있다.
+
+### use case
 
 이러한 장점을 실제 구체화하기 위하여 여러 서비스 및 시스템에서 manifest 를 채용하는 방법들이 소개되고 있다. 몇가지를 살펴보면 다음과 같다.
 
