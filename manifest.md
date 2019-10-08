@@ -60,6 +60,6 @@
 
 - [NDNizing Existing Applications: Research Issues and Experiences](https://conferences.sigcomm.org/acm-icn/2018/proceedings/icn18-final54.pdf)
   - 기존 name prefix 또는 name 과 같은 하나의 네임 스페이스에 대한 정보를 포함하는 컨텐트 객체 또는 작은 컨텐트 객체 모음
-  - manifest 가 검색되면 응용 프로그램은 보다 정확한 name prefix 또는 name 을 알고 더 넓은 네임 스페이스에서 검색을 실행하지 않음
-  - 이 메커니즘은 이름 검색 범위를 manifest 검색 줄임
+  - manifest 가 검색되면 응용 프로그램은 보다 정확한 name prefix 또는 name 을 확인하기 때문에 별도의 네임 스페이스에서 검색을 실행하지 않음
+  - 이 메커니즘은 name 검색 범위를 manifest 검색 줄임
   - manifest 는 동기화 제어를 달성하기 위해 더 많은 정보를 포함하도록 확장 가능
