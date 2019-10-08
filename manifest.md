@@ -4,7 +4,7 @@
 
 #### 정의
 
-우선 [draft-irtf-icnrg-terminology-01](https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01) 및 [File-Like ICN Collection (FLIC) draft-irtf-icnrg-flic-01](https://tools.ietf.org/html/draft-irtf-icnrg-flic-01) 에 정의된 내용을 살펴보면 다음과 같다.
+우선 [draft-irtf-icnrg-terminology-01](https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01) 에 정의된 내용을 살펴보면 다음과 같다.
 
 > *Manifest*:
 >
@@ -22,6 +22,27 @@
   - 단일 이름으로 관련 데이터 패킷의 모음을 그룹화
     - 내부 링크에서 참조하는 각 데이터 패킷에 대한 서명 검증 비용을 줄이는 이점
   - 일반적으로 연결된 각 데이터 패킷의 크기 (바이트) 및 연결된 데이터 패킷에 포함 된 모든 데이터의 암호화 해시 다이제스트와 같은 추가 메타 데이터 포함
+
+또한 [File-Like ICN Collection (FLIC) draft-irtf-icnrg-flic-01](https://tools.ietf.org/html/draft-irtf-icnrg-flic-01) 에 정의된 내용을 살펴보면 다음과 같다.
+
+> At the core of this collection is a so called manifest which acts as the collection's root node.
+> The manifest contains an index table with pointers, each pointer being a hash value pointing to either a final data block or another index table node.
+>
+> ...
+>
+> To enable requests with full names, consumers need a priori knowledge of content digests.
+> Manifests, or catalogs, are data structures commonly proposed to transport this information.
+> Typically, manifests are signed content objects (data) which carry a collection of hash digests.
+> However, as content objects, manifests themselves may be fetched by full name.
+> Thus, manifests may contain hash digests of, or pointers to, other manifests or content objects.
+> A collection of manifests and content objects represents a large piece of application data, e.g., one that cannot otherwise fit in a single content object.
+
+- 전체 이름으로 요청을 사용하려면 Consumer 는 Content 요약에 대한 사전 지식이 필요함
+- manifest 또는 catalog 는 이 정보를 전송하기 위해 일반적으로 제안되는 데이터 구조
+- 일반적으로 manifest 는 hash digest 모음을 포함하는 서명 된 content object (data)
+- content object 로서 manifest 는
+  - 다른 manifest 또는 content object 의 hash digest 또는 포인터가 포함될 수 있음
+  - manifest 및 content object 의 모음은 예를 들어 단일 content object 에 맞지 않는 큰 애플리케이션 데이터를 나타냄
 
 ### Why manifest
 
