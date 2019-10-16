@@ -21,6 +21,8 @@
   - [NDNFS] https://named-data.net/wp-content/uploads/2014/10/ndn-tr-27-ndnfs.pdf
     - [github] https://github.com/named-data/NDNFS
     - [github] https://github.com/remap/ndnfs-port (update version)
+- [repo-ng week point 및 NFNFS 와 비교]
+  - [Analysis of NDN repository architecture and its improvement for I/O intensive applications] https://www.semanticscholar.org/paper/Analysis-of-NDN-repository-architecture-and-its-for-Hwang-Kim/b829acfea695192c1e042f328821a7e62b81be81
 
 #### Directory Structure
 
