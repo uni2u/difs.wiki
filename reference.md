@@ -17,6 +17,10 @@
   - [CCN and NDN Terminology draft-irtf-icnrg-terminology-01] https://tools.ietf.org/html/draft-irtf-icnrg-terminology-01
   - [File-Like ICN Collection (FLIC) draft-irtf-icnrg-flic-01] https://tools.ietf.org/html/draft-irtf-icnrg-flic-01
   - [Preventing information leakage in NDN with name and flow filters] https://hal.univ-lorraine.fr/tel-02094910/document
+- [File System]
+  - [NDNFS] https://named-data.net/wp-content/uploads/2014/10/ndn-tr-27-ndnfs.pdf
+    - [github] https://github.com/named-data/NDNFS
+    - [github] https://github.com/remap/ndnfs-port (update version)
 
 #### Directory Structure
 
