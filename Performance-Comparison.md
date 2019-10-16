@@ -12,7 +12,7 @@
   - github: https://github.com/remap/ndnfs-port/tree/In-File_Metadata
   - paper
     - [Analysis of NDN repository architectures](https://ieeexplore.ieee.org/document/7568442)
-    - [Analysis of NDN repository architecture and its improvement for I/O intensive applications] (https://www.semanticscholar.org/paper/Analysis-of-NDN-repository-architecture-and-its-for-Hwang-Kim/b829acfea695192c1e042f328821a7e62b81be81)
+    - [Analysis of NDN repository architecture and its improvement for I/O intensive applications](https://www.semanticscholar.org/paper/Analysis-of-NDN-repository-architecture-and-its-for-Hwang-Kim/b829acfea695192c1e042f328821a7e62b81be81)
 
 ### Todo
 
