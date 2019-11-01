@@ -128,7 +128,7 @@
       |                                            |
   +---|                                            |
   |   |                                            |
-hashing: /a.com/izone.mp4                          |
+hashing: /a.com/izone.mp4 (user send interest)     |
   |   |                                            |
   +-->|                                            |
       |                                            |
@@ -201,13 +201,8 @@ find K/V store: compare hashing result with the storage range
 |          |     |            |     | K/VStorage |     |File Storage|
 +----------+     +------------+     +------------+     +------------+
      |                  |                  |                  |
-intestst: /a.com/izone.mp4                 |                  |
+interest: /a.com/izone.mp4 hashing result  |                  |
      |----------------->|                  |                  |
-     |                  |---+              |                  |
-     |                  |   |              |                  |
-     |       hasing: /a.com/izone.mp4      |                  |
-     |                  |   |              |                  |
-     |                  |<--+              |                  |
      |                  |                  |                  |
      |    interest: /{find storage}/{fetch}/{hashing result}  |
      |                  |----------------->|                  |
