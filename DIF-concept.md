@@ -78,15 +78,15 @@ IoT <----Interest------ [Router]
 
 ```
 +---------------------+
-|user space|rest space|
+|user space|idle space|
 |     A    |[][][][]  |-----+
 +---------------------+     |
 +---------------------+     |     +-----virtual resource----+
-|user space|rest space|     |     |A rest space [][][][]    |
-|     B    |[][][][][]|-----+-----|B rest space [][][][][]  |
-+---------------------+     |     |C rest space [][][][][][]|
+|user space|idle space|     |     |A idle space [][][][]    |
+|     B    |[][][][][]|-----+-----|B idle space [][][][][]  |
++---------------------+     |     |C idle space [][][][][][]|
 +-----------------------+   |     +-------------------------+
-|user space|rest space  |   |
+|user space|idle space  |   |
 |     C    |[][][][][][]|---+
 +-----------------------+
 ```
