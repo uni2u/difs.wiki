@@ -104,13 +104,19 @@ DIE2 에서는 조금은 특별하게 오케스트레이션 환경을 고민하�
 - 분산이란 참여하는 모든 노드가 master 이며 slave 이다.
 - 각 참여자가 제공하는 컴퓨팅 환경은 매우 작은 리소스이기 때문에 K8s 와 같은 큰 플랫폼을 구축하기에 무리가 따른다.
 
-DIE2 에서 의미하는 오케스트레이션은 적어도 다음의 기능을 만족하여야 한다.
+DIE2 에서 의미하는 오케스트레이션은 적어도 다음의 기능을 만족하여야 한다. ([참고] https://en.wikipedia.org/wiki/Autonomic_computing)
 
-- Self Healing: 문제가 생긴경우 컨테이너를 늘리거나/줄이거나/마이그레이션 등을 지원하여야 한다.
-- Self Configuration: 참여자 노드 (기부 리소스) 는 매우 동적이며 자동으로 네트워크를 구성하여야 한다.
-- Self Scheduling: 참여자 노드의 실 사용자가 사용하는 리소스에 따라 동적으로 기부 리소스가 조절되어야 한다.
+- Self-Configuration: 참여자 노드 (기부 리소스) 자동구성 함
+- Self-Healing: 문제를 자동으로 발견하고 해결함
+- Self-Optimization: 사용자 요구사항을 최적으로 반영하기 위해 자원 모니터링 및 제어를 통한 자동화된 최적화
+- Self-protection: 공격에 대한 사전 식별 및 보호
+- Self-regulation: 외부 제어없이 재설정 범위 내에서 일부 서비스 품질 (예 : 서비스 품질)을 유지하도록 작동
+- Self-organization: 시스템 외부로부터의 개입없이 참여자 노드에 의해 구동되는 시스템 구조
+- Self-creation (Self-assembly, Self-replication): 시스템 외부의 개입없이 유형 모델에 의해 구동되며 참여자 노드는 자체적으로 변화하는 전략적 수요에 대응하는 구조
+- Self-management (Self-governance): 자체적으로 관리하는 시스템 구조
+- Self-description (Self-explanation, Self-representation): 시스템 자체 설명
 
-즉, 완전한 자동화와 관련된 기능에 대한 요구사항이 있다. 참여자가 제공하는 가상 영역을 오케스트레이션하여 하나의 논리적인 모습을 보여주기 위한 구조로서 Apache Zookeeper (and Hadoop, Spark) 과 같은 동작을 수행할 수 있다.
+즉, 완전한 자동화와 관련된 사항과 거의 동일한 요구사항이 있다. 참여자가 제공하는 가상 영역을 오케스트레이션하여 하나의 논리적인 모습을 보여주기 위한 구조로서 Apache Zookeeper (and Hadoop, Spark) 과 같은 동작을 수행할 수 있다.
 
 ```
 +-------------------------------------+
