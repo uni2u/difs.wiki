@@ -104,7 +104,7 @@ DIE2 에서는 조금은 특별하게 오케스트레이션 환경을 고민하�
 - 분산이란 참여하는 모든 노드가 master 이며 slave 이다.
 - 각 참여자가 제공하는 컴퓨팅 환경은 매우 작은 리소스이기 때문에 K8s 와 같은 큰 플랫폼을 구축하기에 무리가 따른다.
 
-DIE2 에서 의미하는 오케스트레이션은 적어도 다음의 기능을 만족하여야 한다. ([WiKi Autonomic Computing 참고] https://en.wikipedia.org/wiki/Autonomic_computing))
+DIE2 에서 의미하는 오케스트레이션은 적어도 다음의 기능을 만족하여야 한다. ([WiKi Autonomic Computing 참고](https://en.wikipedia.org/wiki/Autonomic_computing))
 
 - Self-Configuration: 참여자 노드 (기부 리소스) 자동구성 함
 - Self-Healing: 문제를 자동으로 발견하고 해결함
