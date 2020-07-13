@@ -8,6 +8,8 @@
 |ndnputfile /example/repo/1 /test/hello HelloCS.txt|insert example
 |ndngetfile ndnname|retrieve data|
 |ndngetfile /test/hello|retrieve example|
+|ndndelfile ndnname|remove data|
+|ndndelfile /test/hello|remove example|
 
 #### NFD command
 |command|description|
