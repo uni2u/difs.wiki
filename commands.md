@@ -4,12 +4,12 @@
 |command|description|
 |:---|:---|
 |ndnputfile {reponame} {ndnname} {filename}|insert|
-|ndnputfile /localhost/repo-ng /test/hello Hello.txt|insert example|
-|ndnputfile /example/repo/1 /test/hello Hello.txt|insert example
-|ndngetfile ndnname|retrieve data|
-|ndngetfile /test/hello|retrieve example|
-|ndndelfile ndnname|remove data|
-|ndndelfile /test/hello|remove example|
+|  ndnputfile /localhost/repo-ng /test/hello Hello.txt|insert example|
+|  ndnputfile /example/repo/1 /test/hello Hello.txt|insert example
+|ndngetfile {ndnname}|retrieve data|
+|  ndngetfile /test/hello|retrieve example|
+|ndndelfile {ndnname}|remove data|
+|  ndndelfile /test/hello|remove example|
 
 #### NFD command
 |command|description|
