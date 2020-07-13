@@ -1,0 +1,17 @@
+### commands
+
+#### basic command
+|command|description|
+|:---|:---|
+|ndnputfile {reponame} {ndnname} {filename}|insert|
+|ndnputfile /localhost/repo-ng /test/hello HelloCS.txt|insert example|
+|ndnputfile /example/repo/1 /test/hello HelloCS.txt|insert example
+|ndngetfile ndnname|retrieve data|
+|ndngetfile /test/hello|retrieve example|
+
+#### NFD command
+|command|description|
+|:---|:---|
+|nfdc register /ndn udp://IP:6363 (nfd port, nfd forwards internally to the repository)|externally|
+|nfdc register /localhost/repo-ng udp://127.0.0.1:7376 (repository port)|internally|
+|nfdc unregister /localhost/repo-ng 782467 (=faceID, may vary)|internally|
