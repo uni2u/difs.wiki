@@ -4,8 +4,8 @@
 |command|description|
 |:---|:---|
 |ndnputfile {reponame} {ndnname} {filename}|insert|
-|ndnputfile /localhost/repo-ng /test/hello HelloCS.txt|insert example|
-|ndnputfile /example/repo/1 /test/hello HelloCS.txt|insert example
+|ndnputfile /localhost/repo-ng /test/hello Hello.txt|insert example|
+|ndnputfile /example/repo/1 /test/hello Hello.txt|insert example
 |ndngetfile ndnname|retrieve data|
 |ndngetfile /test/hello|retrieve example|
 |ndndelfile ndnname|remove data|
