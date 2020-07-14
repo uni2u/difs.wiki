@@ -2,7 +2,7 @@
 
 ### hash chain light-weight per-packet authentication
 - batch hash chain
-  - 이것은 패킷 수신시 provenance 를 보장하는 기본 모드
+  - 패킷 수신시 provenance 를 보장
   - provider 는 hash chain signature 를 생성하기 전에 전체 시퀀스를 가짐 (모든 파일을 구성하고 있음)
 
 #### batch-chain generation example
