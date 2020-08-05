@@ -10,8 +10,48 @@ repo protocol은 'Data packet retrieval'/'Data packet management' 두 섹션으�
 
 ### Repo Management Protocols
 
-- [Repo Command]
-- [Basic Repo Insertion Protocol]
-  - [Watched Prefix Insertion Protocol]
-  - [Tcp Bulk Insert Repo Insertion Protocol]
-- [Repo Deletion Protocol]
+- [Repo Command](https://github.com/uni2u/difs/wiki/Repo-Command): repo에서 데이터를 삽입하거나 삭제할 수 있는 명령의 요청(request) 및 응답(response) 포멧과 이러한 명령의 서명과 인증 방법 정의
+- [Basic Repo Insertion Protocol](https://github.com/uni2u/difs/wiki/Basic-Repo-Insertion-Protocol): 단일(single) 또는 모음(collection)으로 구성된 데이터 패킷의 삽입 형식 정의. repo-ng는 기본 프로토콜 외에도 아래와 같이 다른 삽입(insert) 프로토콜을 구현하고 있다. 
+  - [Watched Prefix Insertion Protocol](https://github.com/uni2u/difs/wiki/Watched-Prefix-Insertion-Protocol): 지속적으로 생성된 데이터를 삽입하기 위한 프로토콜 정의
+  - [Tcp Bulk Insert Repo Insertion Protocol](https://github.com/uni2u/difs/wiki/Tcp-Bulk-Insert-Repo-Insertion-Protocol): 데이터 패킷을 대량으로 삽입하는 간단한 TCP 기반 프로토콜 정의
+- [Repo Deletion Protocol](https://github.com/uni2u/difs/wiki/Repo-Deletion-Protocol): 특정 prefix를 사용하여 단일 또는 모음 형태의 데이터 패킷의 삭제 포멧 정의
+
+### Data packet retrieval from repo
+
+Repo는 데이터 오브젝트의 prefix를 NFD에 등록하여 해당 prefix에 대해 데이터로 응답한다.
+
+standard interest를 사용하여 repo에서 콘텐츠를 가지고 온다. repo는 interest의 name이 NFD에 등록된 prefix와 일치하는 경우 응답한다. repo의 콘텐츠가 interest와 일치하면 데이터 오브젝트로 응답한다. interest가 일치하지 않으면 응답하지 않는다.
+
+프로토콜은 다음과 같이 동작한다.
+
+- 일치하는 데이터 오브젝트가 있는 경우
+
+```
+Requester                     Repo
+    |                           |
+    |                           |
+    |         Interest          |
+ t1 |-------------------------->|
+    |                           |
+    |        Data Object        |
+ t2 |<==========================|
+    |                           |
+    |                           |
+    |                           |
+```
+- 일치하는 데이터 오브젝트가 없는 경우
+
+```
+Requester                     Repo
+    |                           |
+    |                           |
+    |         Interest          |
+ t1 |-------------------------->|
+    |                           |
+    |                           |
+    |                           |
+```
+
+repo에 freshness를 위한 솔루션은 정의되지 않았기 때문에 생산자(producer)는 repo에 무엇인가 저장할 때 freshness를 관리하여야 한다. 즉, 더 이상 사용되지 않는 콘텐츠는 명시적으로 삭제하는 등의 방법으로 관리하여야 한다.
+
+repo에서 콘텐츠를 가지고 오거나 repo로 repo command를 핸들링 할 때 'MustBeFresh selector'를 무시한다.
