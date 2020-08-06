@@ -111,6 +111,38 @@ DeleteNum             ::= DELETENUM-TYPE TLV-LENGTH
                             NonNegativeInteger
 ```
 
+#### Name
+
+Name은 repo command의 \<RepoCommandParameter>에 있는 name을 의미한다.
+
+#### ProcessId
+
+ProcessId는 repo가 command process의 숫자를 나타내기 위해 난수(random number)로 생성된다. 클라이언트는 ProcessId를 사용하여 특정 명령의 상태(status)를 확인할 수 있다.
+
+#### StatusCode
+
+StatusCode는 repo command process의 상태를 나타낸다. 삽입 및 삭제 명령의 상태 코드는 삽입 및 삭제 wiki에 설명한다.
+
+#### StartBlockId, EndBlockId
+
+StartBlockId 및 EndBlockId는 RepoCommandParameter와 동일하다. RepoCommandParameter에있는 항목 중 하나가 없으면 repo는 현재 알려진 ID로 설정한다. 예를 들어 RepoCommandParameter에 StartBlockId가 없으면 응답으로 StartBlockId를 0으로 설정한다. RepoCommandParameter에 EndBlockId가 없으면 Repo가 데이터 패킷에서 FinalBlockId를 얻을 때까지 EndBlockId가 null로 설정된다. 반환 된 데이터 패킷의 FinalBlockId가 EndBlockId보다 작은 경우 EndBlockId는 FinalBlockId로 설정된다.
+
+#### InsertNum, DeleteNum
+
+InsertNum은 insertion status check 명령에 대한 응답으로 repo에 성공적으로 삽입된 데이터 패킷 수를 나타낸다. DeleteNum은 deletion command 및 deletion check command에 대한 응답으로 사용된다. DeleteNum은 repo에서 성공적으로 삭제된 데이터 패킷 수를 나타낸다.
+
 ### Repo TLV Type Encoding Number
+
+|Type|Number|
+|:---|:---|
+|RepoCommandParameter|201|
+|StartBlockId|204|
+|EndBlockId|205|
+|ProcessId|206|
+|RepoCommandResponse|207|
+|StatusCode|208|
+|InsertNum|209|
+|DeleteNum|210|
+|InterestLifetime|214|
 
 ### Repo Trust Mode
