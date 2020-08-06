@@ -68,3 +68,87 @@ StartBlockId는 있지만 EndBlockId가 없고 데이터 패킷에 FinalBlockId�
 
 ### Protocol Process
 
+1. command 인증(authorize)을 시작한다: 인증이 성공하면 3단계로 이동
+2. 인증 실패인 경우 authorization failure에 대한 응답을 보내고 프로세스 종료 (StatusCode: 401)
+3. StartBlockId 및 EndBlockId가 모두 없는 경우 7단계로 이동
+4. StartBlockId와 EndBlockId가 모두 있고 StartBlockId가 EndBlockId보다 작거나 같으면 7단계로 이동
+5. StartBlockId가 EndBlockId보다 큰 경우 malformed command 응답을 보내고 프로세스 종료 (StatusCode: 403)
+6. 인증 완료 대기
+7. 인증 실패인 경우 2단계로 이동
+8. 인증이 성공하면 insert progress를 나타내는 응답을 보냄 (StatusCode: 200)
+9. StartBlockId 또는 EndBlockId가 있으면 16단계로 이동
+10. insert command에서 name 검색 시작 (name: producer의 prefix 포함)
+11. 검색 완료 대기
+12. 검색이 실패하면 26단계로 이동
+13. 검색된 데이터 패킷 저장
+14. insert process 끝
+15. StartBlockId가 누락된 경우 StartBlockId를 0으로 설정, EndBlockId가 누락된 경우 데이터 패킷에 FinalBlockId가 없으면 EndBlockId가 누락되어 저장소가 무한루프를 돌면서 데이터를 요청하기 때문에 EndBlockId Misiing Timeout 타이머를 시작
+16. Name에 StartBlockId 추가
+17. Name 검색 시작 (StartBlockId가 포함된 Name)
+18. 검색 완료 대기
+19. 검색이 실패하면 26단계로 이동
+20. 검색된 데이터 패킷 저장
+21. 검색된 데이터 패킷에 FinalBlockId가 포함되어 있고 FinalBlockId가 EndBlockId보다 작거나 EndBlockId가 없는 경우 EndBlockId를 FinalBlockId로 설정
+22. Name의 마지막 구성 요소가 EndBlockId보다 크거나 같으면 마지막 데이터 오브젝트를 의미하기 때문에 insert process 끝
+23. 마지막 데이터 오브젝트가 아닌 경우 Name의 마지막 구성 요소 증가
+24. 17 단계로 이동
+25. 2번에 걸쳐 검색하여 2번 모두 실패하는 경우 프로세스 중단, 성공하는 경우 21 단계로 이동
+26. 2번에 걸쳐 검색하여 2번 모두 실패하는 경우 프로세스 중단, 성공하는 경우 14 단계로 이동
+
+EndBlockId Missing Timeout 타이머가 시작되면 repo는 17~26단계 동안 이 타이머를 모니터링하며 시간 초과시 즉시 insert command 중단
+
+#### Repo insert check command progress
+
+1. insert status command 승인, 실패: 2 단계로, 성공: 3 단계로 이동
+2. 승인 실패의 경우 authorization failure 응답을 보내고 프로세스 중단 (StatusCode: 401)
+3. data name으로 insert progress check
+4. status code가 있는 경우 코드를 응답으로 보내고 프로세스 중단 (StatusCode: 404)
+5. insertion status check 진행 및 insertion progress status 응답. EndBlockId Missing Timeout 타이머가 실행 중인 경우 타이머를 0으로 설정. 문제가 발생하는 경우 프로세스 중단 (StatusCode: 300)
+
+```
+Requester                     Repo                          Data producer
+    |                           |                                 |
+    |                           |                                 |
+  +---+  Insert command       +---+                               |
+  |   | --------------------> |   |                               |
+  +---+                       |   |                               |
+    |                         |   |                               |
+  +---+   Confirm start       |   |                               |
+  |   | <==================== |   |                               |
+  +---+   Reject command      +---+                               |
+    |     (with status code)    |                                 |
+    |                         +---+     Interest for Data       +---+
+    |                         |   | --------------------------> |   |
+    |                         +---+                             |   |
+    |                           |                               |   |
+    |                         +---+       Data segment          |   |
+    |                         |   | <========================== |   |
+    |                         +---+                             +---+
+    |                           |                                 |
+    |                           ~                                 ~
+    |                           ~                                 ~
+    |                           |                                 |
+    |                         +---+     Interest for Data       +---+
+    |                         |   | --------------------------> |   |
+    |                         +---+                             |   |
+    |                           |                               |   |
+    |                         +---+       Data segment          |   |
+    |                         |   | <========================== |   |
+    |                         +---+                             +---+
+    |                           |                                 |
+    |                           |                                 |
+    |                           ~                                 ~
+    |                           ~                                 ~
+    |                           |                                 |
+    |                           |                                 |
+    |                           |                                 |
+  +---+   Status interest     +---+                               |
+  |   | --------------------> |   |                               |
+  +---+                       |   |                               |
+    |                         |   |                               |
+  +---+    Status response    |   |                               |
+  |   | <==================== |   |                               |
+  +---+                       +---+                               |
+    |                           |                                 |
+    |                           |                                 |
+```
