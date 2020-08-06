@@ -86,3 +86,54 @@ $ndnputfile -l 1000 /ndn/test/alice /example/repo/1  /example/data/1  test.txt
 
 - '-v'
   - '-v'를 사용하여 로그 정보 인쇄
+
+### ndngetfile
+
+ndngetfile Tool은 repo에서 데이터를 fetch 하는 데 사용된다.
+
+```
+$ndngetfile <command> ndn-name
+```
+
+지금까지 지원되는 \<command> 목록은 다음과 같다:
+
+```
+$ndngetfile -h
+     -v: be verbose
+     -s: only get single data packet
+     -u: versioned: ndn-name contains version component.if -u is not specified, this command will return the rightmost child for the prefix
+     -l: InterestLifetime in milliseconds
+     -w: timeout in milliseconds for whole process (default unlimited)
+     -o: write to local file name instead of stdout
+```
+
+- '-s'
+  - '-s'가 지정되면 하나의 데이터만 얻음
+  - 데이터가 ndnputfile '-s'에 의해 insert 된 경우에만 사용
+    - 그렇지 않은 경우 오류 발생
+  - 세그먼트 번호가 없는 단일 데이터만 해당됨
+  - 예) 반환된 데이터는 '/example/data/1/%FD%00%00%01G%F0%C8%AD-'만 될 수 있음
+  - 예) data name이 '/example/data/1/%FD%00%00%01G%F0%C8%AD-/%00%00'인 데이터는 가져올 수 없음 (/%00%00 이라는 세그먼트 번호가 있기 때문)
+  - '-s'가 지정되지 않은 경우, ndngetfile은 동일한 prefix의 모든 데이터 세그먼트를 가져오기를 시도함
+```
+$ndngetfile -s /example/data/1
+```
+
+- '-u'
+  - ndn-name 다음에 버전 번호를 수동으로 추가
+  - '-u'를 지정하여 특정 버전의 데이터를 선택
+  - '-u'를 지정하지 않으면 최신 버전 번호(가장 오른쪽 하위)가 있는 데이터를 가져옴
+```
+$ndngetfile -u /example/data/1/%FD%00%00%01G%F0%C8%AD-
+```
+
+- '-o'
+  - '-o'를 지정하여 로컬 파일에 쓰도록 선택
+  - 그렇지 않으면 ndngetfile은 stdout을 사용
+  - 아래 예에서 결과는 result.txt에 쓰게됨
+```
+$ndngetfile -o result.txt /example/data/1
+```
+
+- '-w', '-l', '-v'
+  - ndnputfile과 유사
