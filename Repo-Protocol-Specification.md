@@ -6,7 +6,7 @@ Repo semantic은 NDN의 name과 basic common semantic 끝에 서명이 추가된
 
 데이터 오브젝트의 insert, delete 등의 repo operation command는 'command interest'로 전송된다. 'command interest'는 insert, delete, access control를 위한 'command interest'로 서명된 interest를 의미한다. repo는 데이터 오브젝트로 command에 응답한다.
 
-repo protocol은 'Data packet retrieval'/'Data packet management' 두 섹션으로 분류될 수 있다. Repo-ng는 insert/delete를 위한 서로 다른 방식의 repo 관리 프로토콜을 구현한다.
+repo protocol은 'Data packet retrieval' 및 'Data packet management' 두 섹션으로 분류될 수 있다. Repo-ng는 insert, delete를 위한 서로 다른 방식의 repo 관리 프로토콜을 구현한다.
 
 ### Repo Management Protocols
 
