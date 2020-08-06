@@ -145,4 +145,6 @@ InsertNum은 insertion status check 명령에 대한 응답으로 repo에 성공
 |DeleteNum|210|
 |InterestLifetime|214|
 
-### Repo Trust Mode
+### Repo Trust Model
+
+repo trust model은 PKI와 같이 repo 서비스를 실행하는 사람에 따라 다르다. repo는 자체 검증 정책을 지정할 수 있고, 데이터 소비자는 자체 신뢰 앵커를 지정할 수 있다.
