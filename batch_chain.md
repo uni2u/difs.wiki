@@ -10,7 +10,7 @@
 ```
  provider       /test/data/1   /test/data/2   /test/data/3   /test/data/4       consumer
 +--------+      +----------+   +----------+   +----------+   +----------+      +--------+
-|provider|   +-->segnature1|--->segnature2|--->segnature3|   |segnature4|--+   |consumer|
+|provider|   +-->segnature1|--->segnature2|--->segnature3|--->segnature4|--+   |consumer|
 +--------+   |  +----------+   +----------+   +----------+   +----------+  |   +--------+
              +-------------------------------------------------------------+
 ```
@@ -20,7 +20,7 @@
 ```
  provider       /test/data/4   /test/data/3   /test/data/2   /test/data/1       consumer
 +--------+      +----------+   +----------+   +----------+   +----------+      +--------+
-|provider|   +--|segnature4|   |segnature3<---|segnature2<---|segnature1<--+   |consumer|
+|provider|   +--|segnature4<---|segnature3<---|segnature2<---|segnature1<--+   |consumer|
 +--------+   |  +----------+   +----------+   +----------+   +----------+  |   +--------+
              +-------------------------------------------------------------+
 ```
