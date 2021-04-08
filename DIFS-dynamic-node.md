@@ -184,3 +184,62 @@ left     추가노드     right
 ### _available Interest_
 
 - `ndn://{node_name}/available`
+
+---
+
+## init flow
+
+- 최초 operator 는 node 의 config 에 다음과 같이 명시
+  - type: manager
+- node type 이 manager 인 node 생성
+  - 하나의 node 이기 때문에 전체 hash-range 를 가짐
+  - keyspace file 생성 (version: 01, name: 01)
+- operator 가 필요에 의해 node 하나 추가
+  - 추가 node 의 config
+    - type: node
+    - from: manager_node_name
+- operator 가 추가한 노드 실행
+  - config 에 의해 manager node 와 연결
+- manager node
+  - from node 의 hash-range 정보 확인
+  - from node 의 hash-range 분할 (50:50)
+  - 추가한 노드에 50, from node 에 나머지 50 에 해당하는 keyspace file 생성
+  - 새로 생성한 keyspace file (version: 02, name: 02)
+
+```
++---------+                         +---------+
+|NEW node |                         |  added  |
+|(manager)|                         |  node   |
++---------+                         +---------+
+     |                                   |
+     |--+                                |
+     |  |                                |
+   check config                          |
+   type:manager                          |
+     |  |                                |
+     |--+                                |
+     |                                   |
+     |--+                                |
+     |  |                                |
+  Assignment of an hash range            |
+  create keyspace file 01                |
+     |  |                                |
+     |--+                                |--+
+     |                                   |  |
+     |                                set config
+     |                                type: node
+     |                                from: manager_node
+     |                                   |  |
+     |                                   |--+
+     |                                   |
+     |<---------Interest (init)----------|
+     |---------------200OK-------------->|
+     |                                   |
+     |--+                                |
+     |  |                                |
+  Assignment of an hash range            |
+  create keyspace file 02                |
+     |  |                                |
+     |--+                                |
+     |                                   |
+```
