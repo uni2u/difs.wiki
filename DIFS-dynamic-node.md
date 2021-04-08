@@ -1,0 +1,163 @@
+# DIFS 동적노드구성
+
+- Operator 가 직접 노드를 구성함
+  - Operator 가 모니터링을 통해 필요한 구역에 서버를 추가하는 구조
+
+## config
+
+- init 과 동시에 실행
+- 추가할 노드의 형태와 range 에 대한 힌트를 포함
+  - `type`: 추가할 노드의 형태 정의 (manager 또는 node)
+    - manager: 최초 노드로서 manager 로 동작
+    - node: 추가 노드로서 일반 node 로 동작
+  - `from`: hash-range 를 split 할 노드 정보
+    - left (option): hash-range 대상 노드 이름
+    - right (option): hash-range 대상 노드 이름
+    - left 와 right 모두 정의된 경우 추가 노드는 left 와 right 사이에 위치 (hash-range)
+
+```
+{
+  "type": "manager or node",
+  "from": {
+    "left": "node_name",
+    "right": "node_name"
+  }
+}
+
+# manager 의 예)
+{
+  "type": "manager",
+  "from": {
+    "left": "",
+    "right": ""
+  }
+}
+
+# node 의 예)
+{
+  "type": "node",
+  "from": {
+    "left": "manager",
+    "right": ""
+  }
+}
+```
+
+### _config Interest_ (command parameter)
+
+- `ndn://{manager_name}/init`
+  - type: manager/node
+  - from_left (option): node_name
+  - from_right (option): node_name
+- command parameter 활용 방안에 대한 이슈 생성
+  - config 파일을 활용하지 않고 command parameter 를 사용할 수 있음
+
+## keyspace file
+
+- manager 노드가 관리하는 DIFS 클러스터의 hash-range 파일
+  - DIFS 각 노드의 hash-range 정보
+  - init 의 from 정보를 기반으로 추가 노드의 hash-range 계산
+- `keyspace file`
+  - 버전을 name 으로 설정
+  - DIFS 클러스터의 모든 노드는 동일 버전의 keyspace file 을 가지고 있으며 이를 활용하여 manifest 파일을 저장할 노드를 파악
+
+```
+{
+  "keyspace": [
+    {
+      "node": "node_name",
+      "start": "start hash-range num",
+      "end": "end hash-range num"
+    },
+    {
+      "node": "node_name",
+      "start": "start hash-range num",
+      "end": "end hash-range num"
+    }
+  ]
+}
+```
+
+### _keyspace Interest_
+
+- version announce: `ndn://{node_name}/keyspace/ver/{version_num}`
+  - version_num == keyspace_name
+  - DIFS 클러스터의 모든 노드는 manager 노드로 부터 위 _Interest_ 를 받고 자신의 keyspace file 의 name 과 비교
+  - 응답은 200OK
+- fetch keyspace: `ndn://{manager_name}/keyspace/fetch/{version_num}`
+  - DIFS 클러스터의 모든 노드는 version announce 관련 _Interest_ 를 통해 keyspace file 의 name 을 비교하고
+  - name 이 다른 경우 manager 노드에게 해당 keyspace 파일을 요청
+  - manager 노드는 해당 version 의 keyspace 파일로 응답
+
+## keyspace split
+
+- 일반 노드가 추가되면 manager 노드는 일반 노드의 config 정보 중 from 부분을 확인
+- from 노드의 hash-range 를 50:50 으로 분할하고 추가된 노드에 50 에 해당하는 hash-range 를 부여함
+
+## coordination
+
+- manager 노드는 merge/split 대상 노드 상호간 name 을 알려줌
+  - 데이터 제공/저장 노드들은 상호 name 을 알지 못함
+
+### _coordination Interest_ (command parameter)
+
+- `ndn://{(form and to)_node_name}/coordination`
+  - method: merge/split
+  - from_node: merge/split 데이터 제공 노드 name
+  - to_node: merge/split 데이터 저장 노드 name
+
+## manifestlist file
+
+- from 노드와 추가/삭제 노드 사이에 주고받는 file
+- 추가/삭제 노드는 from 노드가 어떤 manifest 를 가지고 있는지 알 수 없기 때문
+- from 노드는 추가/삭제 데이터를 저장할 노드에게 제공할 manifest 만 추려 manifestlist 생성
+
+```
+{
+  "manifests": [
+    {
+      "key": "manifest_name"
+    },
+    {
+      "key": "manifest_name"
+    }
+  ]
+}
+```
+
+### _manifestlist Interest_
+
+- `ndn://{from_node_name}/manifestlist`
+  - 추가/삭제로 인해 데이터를 split/merge 할 노드에게 자신이 관리중인 manifest 리스트를 제공
+    - 데이터 저장 노드들은 어떤 manifest 를 저장하여야 하는지 알 수 없음
+    - 데이터 제공 노드는 자신의 manifest 리스트를 생성
+    - 데이터 저장 노드는 coordination _Interest_ 의 parameter 로 확인한 from_node 정보 조합
+      - `ndn://{데이터 제공 노드 name}/manifestlist`
+    - 데이터 저장 노드는 manifest 정보를 조합하여 실제 manifest 요청
+      - `ndn://{데이터 제공 노드 name}/{manifest_name}`
+
+## complete
+
+- merge/split 동작이 완료됨을 manager 노드에 보고
+
+### _complete Interest_ (command parameter)
+
+- `ndn://{manager_node}/complete`
+  - method: merge/split
+  - from_node: merge/split 데이터 제공 노드 name
+  - to_node: merge/split 데이터 저장 노드 name
+
+## available
+
+- manager 노드는 complete Interest 를 받음으로 노드 추가/삭제로 변경된 keyspace 준비가 완료됨을 체크
+- DIFS 클러스터의 모든 노드에게 변경된 keyspace 를 사용할 것을 지시
+  - keyspace 를 미리 받은 내용으로 동작하는 경우 오류 발생 가능성이 높음
+    - 데이터 저장 노드가 동작을 완료하기 전 다른 노드로 부터 데이터 요청을 받는 경우
+      - 업데이트된 keyspace 로 인해 추가/삭제된 노드가 manifest 를 제공하여야 하는데
+        - '/rollin' 요청 -> name 해쉬 -> 요청받은 노드의 keyspace 확인 -> 추가/삭제 데이터 저장노드가 keyspace 에 위치함 확인 -> 추가/삭제 데이터 저장 노드에게 manifest 요청
+      - 데이터 merge/split 이 완료되기 이전이기 때문에 manifest 를 제공하지 못하는 경우 발생 
+        - 추가/삭제 데이터 저장 노드에서 '/rollin' 에 대한 manifest 를 찾을 수 없음
+
+### _available Interest_
+
+- `ndn://{node_name}/available`
