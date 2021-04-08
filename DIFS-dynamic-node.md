@@ -323,3 +323,85 @@ left     추가노드     right
      |                                   |<--------------------------------200OK---------------------------------|
      |                                   |                                   |                                   |
 ```
+
+## leave flow
+
+- 가정) operator 는 삭제 노드가 가지고 있는 data 를 삭제함 (ndndelfile)
+  - 이후 manager 노드에게 해당 노드를 leave 하도록 명령 (예: `ndndelnode {node_name}`)
+- manager node 는 삭제 노드의 node_name 확인
+  - 삭제될 노드의 from 정보를 확인하고
+  - 삭제 노드의 hash-range 를 from 노드의 hash-range 에 포함
+  - keyspace 파일 생성 후 version_num 으로 naming
+  - DIFS 클러스터 모든 노드에게 keyspace version 확인 Interest 전송
+    - `ndn://{node_name}/keyspace/ver/{version_num}`
+- keyspace version Interest 를 받은 각 노드는 200OK, 404NOK 등의 응답을 manager 노드로 전송
+- 각 노드는 자신이 가지고 있는 keyspace name (version num) 과 비교 후
+- manager 노드에게 keyspace 파일 요청 Interest 를 전송
+  - `ndn://{manager_name}/keyspace/fetch/{version_num}`
+- manager 노드는 각 노드로 부터 받은 keyspace fetch Interest 에 대하여 keyspace 파일로 응답
+- 최신 keyspace 파일을 받은 노드는 자신의 keysapce 범위 확인
+- manager node
+  - merge 대상 노드들에게 coordination Interest 를 전송
+  - `ndn://{(form and to)_node_name}/coordination`
+- from node (leave node)
+  - 자신의 keyspace 가 merge 됨을 확인
+  - 자신의 keyspace 에 해당하는 모든 manifest 의 이름을 모아 manifestlist file 생성 
+- to node
+  - 자신의 keyspace 가 merge 됨을 확인
+  - coordination Interest 의 파라미터 정보를 통해 from 노드에게 manifestlist 요청 Interest 전송
+  - `ndn://{from_node_name}/manifestlist`
+    - (from 노드는 자신의 모든 manifest 파일이 담긴 manifestlist 응답)
+  - from 노드로 부터 전달받은 manifestlist 파일을 확인하고 각 manifest 파일 요청
+    - `ndn://{from_node_name}/{manifest_name}`
+  - 모든 파일을 from 노드로 부터 전송받을 후 manager 노드로 완료 Interest 전송
+    - `ndn://{manager_node}/complete`
+- manager 노드는 완료 메시지를 확인하고 모든 노드에게 새로운 keyspace 동작 Interest 전송
+  - `ndn://{node_name}/available`
+- DIFS 클러스터의 모든 노드는 새로운 keyspace 를 기반으로 동작
+
+```
++---------+                         +---------+                         +---------+                         +---------+
+| leaved  |                         | manager |                         | difs    |                         | difs    |
+|   node  |                         |  node   |                         | node01  |                         | node02  |
++---------+                         +---------+                         +---------+                         +---------+
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |<--Interest (check keyspace ver)---|                                   |                                   |
+     |---------------200OK-------------->|                                   |                                   |
+     |                                   |---Interest (check keyspace ver)-->|                                   |
+     |                                   |---------------------Interest (check keyspace ver)-------------------->|
+     |                                   |<--------------200OK---------------|                                   |
+     |                                   |<--------------------------------200OK---------------------------------|
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |--Interest (fetch keyspace file)-->|                                   |                                   |
+     |<-------Data (keyspace file)-------|                                   |                                   |
+     |                                   |<-Interest (fetch keyspace file)---|                                   |
+     |                                   |<--------------------Interest (fetch keyspace file)--------------------|
+     |                                   |--------Data (keyspace file)------>|                                   |
+     |                                   |--------------------------Data (keyspace file)------------------------>|
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |<-----Interest (coordination)------|                                   |                                   |
+     |---------------200OK-------------->|------Interest (coordination)----->|                                   |
+     |                                   |<--------------200OK---------------|                                   |
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |<--------------------Interest (manifestlist file)----------------------|                                   |
+     |---------------------Data (manifestlist file)------------------------->|                                   |
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |<----------------------Interest (manifest file)------------------------|                                   |
+     |-----------------------Data (manifest file)--------------------------->|                                   |
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |                                   |<-------Interest (complete)--------|                                   |
+     |                                   |---------------200OK-------------->|                                   |
+     |                                   |                                   |                                   |
+     |                                   |                                   |                                   |
+     |                                   |--------Interest (available)------>|                                   |
+     |                                   |-------------------------Interest (available)------------------------->|
+     |                                   |<--------------200OK---------------|                                   |
+     |                                   |<--------------------------------200OK---------------------------------|
+     |                                   |                                   |                                   |
+```
