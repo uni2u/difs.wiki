@@ -246,6 +246,37 @@ left     추가노드     right
 
 ## add flow
 
+- 가정) init 관련 프로세스 종료
+- manager node 는 추가 노드의 from 확인
+  - from 노드의 hash-range 를 나눔 (50:50)
+  - 추가 노드에게 50, from 노드에게 나머지 50에 해당하는 hash-range 설정
+  - keyspace 파일 생성 후 version_num 으로 naming
+  - DIFS 클러스터 모든 노드에게 keyspace version 확인 Interest 전송
+    - `ndn://{node_name}/keyspace/ver/{version_num}`
+- keyspace version Interest 를 받은 각 노드는 200OK, 404NOK 등의 응답을 manager 노드로 전송
+- 각 노드는 자신이 가지고 있는 keyspace name (version num) 과 비교 후
+- manager 노드에게 keyspace 파일 요청 Interest 를 전송
+  - `ndn://{manager_name}/keyspace/fetch/{version_num}`
+- manager 노드는 각 노드로 부터 받은 keyspace fetch Interest 에 대하여 keyspace 파일로 응답
+- 최신 keyspace 파일을 받은 노드는 자신의 keysapce 범위 확인
+- manager node
+  - split 대상 노드들에게 coordination Interest 를 전송
+  - `ndn://{(form and to)_node_name}/coordination`
+- from node
+  - 자신의 keyspace 가 나누어짐을 확인
+  - 자신의 keyspace 에 해당하지 않는 manifest 의 이름을 모아 manifestlist file 생성
+- to node (added node)
+  - coordination Interest 의 파라미터 정보를 통해 from 노드에게 manifestlist 요청 Interest 전송
+  - `ndn://{from_node_name}/manifestlist`
+    - (from 노드는 자신이 관리하지 않을 manifest 파일이 담긴 manifestlist 응답)
+  - from 노드로 부터 전달받은 manifestlist 파일을 확인하고 각 manifest 파일 요청
+    - `ndn://{from_node_name}/{manifest_name}`
+  - 모든 파일을 from 노드로 부터 전송받을 후 manager 노드로 완료 Interest 전송
+    - `ndn://{manager_node}/complete`
+- manager 노드는 완료 메시지를 확인하고 모든 노드에게 새로운 keyspace 동작 Interest 전송
+  - `ndn://{node_name}/available`
+- DIFS 클러스터의 모든 노드는 새로운 keyspace 를 기반으로 동작
+
 ```
 +---------+                         +---------+                         +---------+                         +---------+
 |  added  |                         | manager |                         | difs    |                         | difs    |
