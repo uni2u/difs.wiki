@@ -63,7 +63,7 @@
 
 ```
 {
-  "keyspace": [
+  "keyspaces": [
     {
       "node": "node_name",
       "start": "start hash-range num",
