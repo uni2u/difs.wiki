@@ -94,28 +94,13 @@
 - 일반 노드가 추가되면 manager 노드는 일반 노드의 config 정보 중 from 부분을 확인
 - from 노드의 hash-range 를 50:50 으로 분할하고 추가된 노드에 50 에 해당하는 hash-range 를 부여함
 
-```
-대상 노드 (hash-range)
-+----------------------------------------------+
-|[][][][][][][][][][][]  [][][][][][][][][][][]|
-+----------------------------------------------+
+![keyspace split01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit01.png)
+![keyspace split02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit02.png)
 
-추가 노드 (hash-range)    대상 노드 (hash-rnage)
-+----------------------++----------------------+
-|[][][][][][][][][][][]||[][][][][][][][][][][]|
-+----------------------++----------------------+
+## keyspace merge
 
-
-left             right
-+-------------++---------+
-|[][][] [][][]||[][] [][]|
-+-------------++---------+
-
-left     추가노드     right
-+------++----------++----+
-|[][][]||[][][][][]||[][]|
-+------++----------++----+
-```
+![keyspace merge01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge01.png)
+![keyspace merge02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge02.png)
 
 ## coordination
 
@@ -206,43 +191,7 @@ left     추가노드     right
   - 추가한 노드에 50, from node 에 나머지 50 에 해당하는 keyspace file 생성
   - 새로 생성한 keyspace file (version: 02, name: 02)
 
-```
-+---------+                         +---------+
-|NEW node |                         |  added  |
-|(manager)|                         |  node   |
-+---------+                         +---------+
-     |                                   |
-     |--+                                |
-     |  |                                |
-   check config                          |
-   type:manager                          |
-     |  |                                |
-     |--+                                |
-     |                                   |
-     |--+                                |
-     |  |                                |
-  Assignment of an hash range            |
-  create keyspace file 01                |
-     |  |                                |
-     |--+                                |--+
-     |                                   |  |
-     |                                set config
-     |                                type: node
-     |                                from: manager_node
-     |                                   |  |
-     |                                   |--+
-     |                                   |
-     |<---------Interest (init)----------|
-     |---------------200OK-------------->|
-     |                                   |
-     |--+                                |
-     |  |                                |
-  Assignment of an hash range            |
-  create keyspace file 02                |
-     |  |                                |
-     |--+                                |
-     |                                   |
-```
+![init flow](https://github.com/uni2u/difs/blob/documents/img/difs21-init.png)
 
 ## add flow
 
@@ -277,52 +226,7 @@ left     추가노드     right
   - `ndn://{node_name}/available`
 - DIFS 클러스터의 모든 노드는 새로운 keyspace 를 기반으로 동작
 
-```
-+---------+                         +---------+                         +---------+                         +---------+
-|  added  |                         | manager |                         | difs    |                         | difs    |
-|   node  |                         |  node   |                         | node01  |                         | node02  |
-+---------+                         +---------+                         +---------+                         +---------+
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<--Interest (check keyspace ver)---|                                   |                                   |
-     |---------------200OK-------------->|                                   |                                   |
-     |                                   |---Interest (check keyspace ver)-->|                                   |
-     |                                   |---------------------Interest (check keyspace ver)-------------------->|
-     |                                   |<--------------200OK---------------|                                   |
-     |                                   |<--------------------------------200OK---------------------------------|
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |-----Interest (fetch keyspace)---->|                                   |                                   |
-     |<-------Data (keyspace file)-------|                                   |                                   |
-     |                                   |<----Interest (fetch keyspace)-----|                                   |
-     |                                   |<----------------------Interest (fetch keyspace)-----------------------|
-     |                                   |--------Data (keyspace file)------>|                                   |
-     |                                   |--------------------------Data (keyspace file)------------------------>|
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<-----Interest (coordination)------|                                   |                                   |
-     |---------------200OK-------------->|------Interest (coordination)----->|                                   |
-     |                                   |<--------------200OK---------------|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |------------------------Interest (manifestlist)----------------------->|                                   |
-     |<--------------------Data (manifestlist file)--------------------------|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |--------------------------Interest (manifest)------------------------->|                                   |
-     |<----------------------Data (manifest file)----------------------------|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |--------Interest (complete)------->|                                   |                                   |
-     |<--------------200OK---------------|                                   |                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |                                   |--------Interest (available)------>|                                   |
-     |<-------Interest (available)-------|-------------------------Interest (available)------------------------->|
-     |---------------200OK-------------->|<--------------200OK---------------|                                   |
-     |                                   |<--------------------------------200OK---------------------------------|
-     |                                   |                                   |                                   |
-```
+![add flow](https://github.com/uni2u/difs/blob/documents/img/difs21-added02.png)
 
 ## leave flow
 
@@ -359,49 +263,16 @@ left     추가노드     right
   - `ndn://{node_name}/available`
 - DIFS 클러스터의 모든 노드는 새로운 keyspace 를 기반으로 동작
 
-```
-+---------+                         +---------+                         +---------+                         +---------+
-| leaved  |                         | manager |                         | difs    |                         | difs    |
-|   node  |                         |  node   |                         | node01  |                         | node02  |
-+---------+                         +---------+                         +---------+                         +---------+
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<--Interest (check keyspace ver)---|                                   |                                   |
-     |---------------200OK-------------->|                                   |                                   |
-     |                                   |---Interest (check keyspace ver)-->|                                   |
-     |                                   |---------------------Interest (check keyspace ver)-------------------->|
-     |                                   |<--------------200OK---------------|                                   |
-     |                                   |<--------------------------------200OK---------------------------------|
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |-----Interest (fetch keyspace)---->|                                   |                                   |
-     |<-------Data (keyspace file)-------|                                   |                                   |
-     |                                   |<----Interest (fetch keyspace)-----|                                   |
-     |                                   |<-----------------------Interest (fetch keyspace)----------------------|
-     |                                   |--------Data (keyspace file)------>|                                   |
-     |                                   |--------------------------Data (keyspace file)------------------------>|
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<-----Interest (coordination)------|                                   |                                   |
-     |---------------200OK-------------->|------Interest (coordination)----->|                                   |
-     |                                   |<--------------200OK---------------|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<-----------------------Interest (manifestlist)------------------------|                                   |
-     |---------------------Data (manifestlist file)------------------------->|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |<-------------------------Interest (manifest)--------------------------|                                   |
-     |-----------------------Data (manifest file)--------------------------->|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |                                   |<-------Interest (complete)--------|                                   |
-     |                                   |---------------200OK-------------->|                                   |
-     |                                   |                                   |                                   |
-     |                                   |                                   |                                   |
-     |                                   |--------Interest (available)------>|                                   |
-     |                                   |-------------------------Interest (available)------------------------->|
-     |                                   |<--------------200OK---------------|                                   |
-     |                                   |<--------------------------------200OK---------------------------------|
-     |                                   |                                   |                                   |
-```
+![leave flow](https://github.com/uni2u/difs/blob/documents/img/difs21-del02.png)
+
+## backup flow
+
+![backup flow](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
+
+## copy flow
+
+![copy flow](https://github.com/uni2u/difs/blob/documents/img/difs21-copy.png)
+
+## insert flow
+
+![insert flow](https://github.com/uni2u/difs/blob/documents/img/difs21-insert.png)
