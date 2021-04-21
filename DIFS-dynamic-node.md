@@ -102,6 +102,10 @@
 ![keyspace merge01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge01.png)
 ![keyspace merge02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge02.png)
 
+## backup node
+
+![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
+
 ## coordination
 
 - manager 노드는 merge/split 대상 노드 상호간 name 을 알려줌
@@ -264,10 +268,6 @@
 - DIFS 클러스터의 모든 노드는 새로운 keyspace 를 기반으로 동작
 
 ![leave flow](https://github.com/uni2u/difs/blob/documents/img/difs21-del02.png)
-
-## backup flow
-
-![backup flow](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
 
 ## copy flow
 
