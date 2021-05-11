@@ -129,8 +129,6 @@
 
 ## backup node
 
-![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
-
 ### 추가
 
 - 새로운 방향 제시
@@ -141,9 +139,13 @@
   - backup manifest 는 다른 네트워크에서 접근하는 사용자들에게 제공
   - 같은 네트워크에서 접근하는 사용자는 데이터가 저장된 노드가 manifest 제공
     - 요청 name 에 대한 manifest 가 아닌 data 를 제공할 가능성도 있음
-- 위 과정이 완료되면 시계방향으로 복제 (manifest 는 총 3개가 존재함: 데이터 저장노드, hash 선택 노드, 선택 노드 옆 노드)
 
 ![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup02.png)
+
+- 위 과정이 완료되면 아래와 같이 시계방향으로 복제 (manifest 는 총 3개가 존재함: 데이터 저장노드, hash 선택 노드, 선택 노드 옆 노드)
+  - 우선 아래 그림과 같이 시계방향으로 복제하는 것을 우선시 함
+
+![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
 
 ## coordination
 
