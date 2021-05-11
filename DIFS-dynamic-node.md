@@ -14,10 +14,12 @@
     - left (option): hash-range 대상 노드 이름
     - right (option): hash-range 대상 노드 이름
     - left 와 right 모두 정의된 경우 추가 노드는 left 와 right 사이에 위치 (hash-range)
+    - 우선 from 정보는 left 하나만 적용하는 것으로 함
 
 ```
 {
   "type": "manager or node",
+  "method": "add or del",
   "from": {
     "left": "node_name",
     "right": "node_name"
@@ -27,6 +29,7 @@
 # manager 의 예)
 {
   "type": "manager",
+  "method": "add",
   "from": {
     "left": "",
     "right": ""
@@ -36,6 +39,7 @@
 # node 의 예)
 {
   "type": "node",
+  "method": "add",
   "from": {
     "left": "manager",
     "right": ""
@@ -47,10 +51,20 @@
 
 - `ndn://{manager_name}/init`
   - type: manager/node
+  - method: add/del
   - from_left (option): node_name
   - from_right (option): node_name
 - command parameter 활용 방안에 대한 이슈 생성
   - config 파일을 활용하지 않고 command parameter 를 사용할 수 있음
+
+### _node add del Interest_ (command parameter)
+
+- `ndn://{manager_name}/add-node`
+  - from: node_name (manifest 제공 노드, manifest split 노드)
+  - to: node_name (추가 노드, manifest 저장 노드)
+- `ndn://{manager_name}/del-node`
+  - from: node_name (manifest 제공 노드, 삭제 노드)
+  - to: node_name (manifest merge 노드)
 
 ## keyspace file
 
