@@ -135,6 +135,9 @@
   - backup manifest 는 다른 네트워크에서 접근하는 사용자들에게 제공
   - 같은 네트워크에서 접근하는 사용자는 데이터가 저장된 노드가 manifest 제공
     - 요청 name 에 대한 manifest 가 아닌 data 를 제공할 가능성도 있음
+- 위 과정이 완료되면 시계방향으로 복제 (manifest 는 총 3개가 존재함: 데이터 저장노드, hash 선택 노드, 선택 노드 옆 노드)
+
+![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup02.png)
 
 ## coordination
 
