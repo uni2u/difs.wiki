@@ -83,11 +83,7 @@
       "start": "start hash-range num",
       "end": "end hash-range num"
     },
-    {
-      "node": "node_name",
-      "start": "start hash-range num",
-      "end": "end hash-range num"
-    }
+    ...
   ]
 }
 ```
@@ -129,7 +125,7 @@
 
 ## backup node
 
-### 추가
+### stored manifest (copy)
 
 - 새로운 방향 제시
 - 데이터를 저장한 노드는 데이터 저장과 동시에 manifest 를 생성함
@@ -141,6 +137,8 @@
     - 요청 name 에 대한 manifest 가 아닌 data 를 제공할 가능성도 있음
 
 ![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup02.png)
+
+### backup manifest
 
 - 위 과정이 완료되면 아래와 같이 시계방향으로 복제 (manifest 는 총 3개가 존재함: 데이터 저장노드, hash 선택 노드, 선택 노드 옆 노드)
   - 우선 아래 그림과 같이 시계방향으로 복제하는 것을 우선시 함
@@ -156,8 +154,8 @@
 
 - `ndn://{(form and to)_node_name}/coordination`
   - method: merge/split
-  - from_node: merge/split 데이터 제공 노드 name
-  - to_node: merge/split 데이터 저장 노드 name
+  - from: merge/split 데이터 제공 노드 name
+  - to: merge/split 데이터 저장 노드 name
 
 ## manifestlist file
 
@@ -241,6 +239,8 @@
 ## add flow
 
 - 가정) init 관련 프로세스 종료
+  - config 에 적용되는 경우 또는
+  - `ndn://{manager-name}/add-node`
 - manager node 는 추가 노드의 from 확인
   - from 노드의 hash-range 를 나눔 (50:50)
   - 추가 노드에게 50, from 노드에게 나머지 50에 해당하는 hash-range 설정
@@ -277,6 +277,7 @@
 
 - 가정) operator 는 삭제 노드가 가지고 있는 data 를 삭제함 (ndndelfile)
   - 이후 manager 노드에게 해당 노드를 leave 하도록 명령 (예: `ndndelnode {node_name}`)
+  - `ndn://{manager-name}/del-node`
 - manager node 는 삭제 노드의 node_name 확인
   - 삭제될 노드의 from 정보를 확인하고
   - 삭제 노드의 hash-range 를 from 노드의 hash-range 에 포함
