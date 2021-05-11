@@ -125,6 +125,17 @@
 
 ![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
 
+### 추가
+
+- 새로운 방향 제시
+- 데이터를 저장한 노드는 데이터 저장과 동시에 manifest 를 생성함
+- 생성한 manifest 는 데이터를 저장한 노드에 저장하고
+- name 를 hash 하여 결과에 해당하는 노드에 manifest 제공
+- 즉, 데이터 저장 노드는 해당 데이터의 manifest 를 제공하며 hash-range 매핑 노드는 backup manifest 제공
+  - backup manifest 는 다른 네트워크에서 접근하는 사용자들에게 제공
+  - 같은 네트워크에서 접근하는 사용자는 데이터가 저장된 노드가 manifest 제공
+    - 요청 name 에 대한 manifest 가 아닌 data 를 제공할 가능성도 있음
+
 ## coordination
 
 - manager 노드는 merge/split 대상 노드 상호간 name 을 알려줌
