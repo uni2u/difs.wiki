@@ -114,11 +114,17 @@
 - from 노드의 hash-range 를 50:50 으로 분할하고 추가된 노드에 50 에 해당하는 hash-range 를 부여함
 
 ![keyspace split01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit01.png)
+
+- 아래는 고려하지 않음
+
 ![keyspace split02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit02.png)
 
 ## keyspace merge
 
 ![keyspace merge01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge01.png)
+
+- 아래는 고려하지 않음
+
 ![keyspace merge02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge02.png)
 
 ## backup node
