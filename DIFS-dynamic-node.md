@@ -74,6 +74,9 @@
 - `keyspace file`
   - 버전을 name 으로 설정
   - DIFS 클러스터의 모든 노드는 동일 버전의 keyspace file 을 가지고 있으며 이를 활용하여 manifest 파일을 저장할 노드를 파악
+  - 해당 파일은 json 형태로 제공되며 추후 모니터링에도 활용
+    - `ndn://<common-name>/ringinfo`
+      - 모든 노드가 keyspace file 을 가지고 있기 때문에 공통 이름을 활용할 수 있음
 
 ```
 {
