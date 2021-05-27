@@ -201,7 +201,12 @@
 
 ---
 
-> ### [4순위] coordination
+> ### [4순위] manifest list
+> - 추가/삭제 노드는 결국 manifest 의 이동을 초래함
+> - keyspace 업데이트로 인해 모든 노드의 hash-range 는 파악이 되지만
+> - 어떤 manifest 를 저장/제공 하여야 하는지 알 수 없음
+> - manifestlist 는 각 노드가 저장중인 manifest 이름을 나열한 파일
+>   - 노드 모니터링의 한 부분이 될 수 있음
 
 ## manifestlist file
 
