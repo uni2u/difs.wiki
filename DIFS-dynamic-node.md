@@ -57,7 +57,15 @@
 - command parameter 활용 방안에 대한 이슈 생성
   - config 파일을 활용하지 않고 command parameter 를 사용할 수 있음
 
-### _node add del Interest_ (command parameter)
+> ### Config init 은 최초 구성에 대한 내용으로 바로 적용하기 무리가 있음
+> - init 관련 프로세스는 추후 여력이 되면 진행함
+> - 노드 추가/삭제
+>   - DIFS 를 설치한 후 manager_node 에게 추가됨을 알림
+>     - `ndn://{manager_name}/add-node`
+>   - 설치된 DIFS 를 제거하는 경우 먼저 manager_node 에게 삭제됨을 알림
+>     - `ndn://{manager_name}/del-node`
+
+### _node add/del Interest_ (command parameter)
 
 - `ndn://{manager_name}/add-node`
   - from: node_name (manifest 제공 노드, manifest split 노드)
