@@ -65,7 +65,7 @@
 
 ---
 
-> ### 주의: 노드 추가/삭제
+> ### [2순위] 노드 추가/삭제
 > - DIFS manager_node 는 Operator 가 임의로 선택함
 > - DIFS 를 설치한 후 manager node 에게 추가됨을 알림
 >   - `ndn://{manager_name}/add-node`
@@ -96,7 +96,7 @@
 
 ---
 
-> ### 정보: keyspace
+> ### [1순위] keyspace
 > - 적용전) DIFS 클러스터의 참여 노드는 config 를 통하여 클러스터 노드를 파악
 >   - config 의 정보에 따라 각 노드가 hash-range 계산
 >   - manifest 제공 노드를 검색하는데 활용
@@ -145,24 +145,16 @@
   - manager 노드에게 자신이 가진 manifest 파일의 버전을 확인
   - manager 노드는 바른 버전인 경우 200OK 로 응답하며 다른 버전인 경우 manager 노드가 가진 keyspace 파일로 응답
 
-## keyspace split
+### keyspace split
 
 - 일반 노드가 추가되면 manager 노드는 일반 노드의 config 정보 중 from 부분을 확인
 - from 노드의 hash-range 를 50:50 으로 분할하고 추가된 노드에 50 에 해당하는 hash-range 를 부여함
 
 ![keyspace split01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit01.png)
 
-- 아래는 고려하지 않음
-
-![keyspace split02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashsplit02.png)
-
-## keyspace merge
+### keyspace merge
 
 ![keyspace merge01](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge01.png)
-
-- 아래는 고려하지 않음
-
-![keyspace merge02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge02.png)
 
 ---
 
@@ -193,6 +185,8 @@
 
 ---
 
+> ### [3순위] coordination
+
 ## coordination
 
 - manager 노드는 merge/split 대상 노드 상호간 name 을 알려줌
@@ -204,6 +198,10 @@
   - method: merge/split
   - from: merge/split 데이터 제공 노드 name
   - to: merge/split 데이터 저장 노드 name
+
+---
+
+> ### [4순위] coordination
 
 ## manifestlist file
 
@@ -235,6 +233,10 @@
     - 데이터 저장 노드는 manifest 정보를 조합하여 실제 manifest 요청
       - `ndn://{데이터 제공 노드 name}/{manifest_name}`
 
+---
+
+> ### [5순위] complete
+
 ## complete
 
 - merge/split 동작이 완료됨을 manager 노드에 보고
@@ -245,6 +247,10 @@
   - method: merge/split
   - from_node: merge/split 데이터 제공 노드 name
   - to_node: merge/split 데이터 저장 노드 name
+
+---
+
+> ### [6순위] available
 
 ## available
 
