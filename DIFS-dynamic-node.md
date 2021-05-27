@@ -3,6 +3,12 @@
 - Operator 가 직접 노드를 구성함
   - Operator 가 모니터링을 통해 필요한 구역에 서버를 추가하는 구조
 
+---
+
+> ### 주의: Config init 은 최초 구성에 대한 내용으로 바로 적용하기 무리가 있음
+> - init 관련 프로세스는 추후 여력이 되면 진행함
+> - ## node add/del 구성 부분으로 대체함
+
 ## config
 
 - init 과 동시에 실행
@@ -57,14 +63,27 @@
 - command parameter 활용 방안에 대한 이슈 생성
   - config 파일을 활용하지 않고 command parameter 를 사용할 수 있음
 
-> ### 주의: Config init 은 최초 구성에 대한 내용으로 바로 적용하기 무리가 있음
-> - init 관련 프로세스는 추후 여력이 되면 진행함
+---
 
 > ### 주의: 노드 추가/삭제
-> - DIFS 를 설치한 후 manager_node 에게 추가됨을 알림
+> - DIFS manager_node 는 Operator 가 임의로 선택함
+> - DIFS 를 설치한 후 manager node 에게 추가됨을 알림
 >   - `ndn://{manager_name}/add-node`
-> - 설치된 DIFS 를 제거하는 경우 먼저 manager_node 에게 삭제됨을 알림
+> - 설치된 DIFS 를 제거하는 경우 먼저 manager node 에게 삭제됨을 알림
 >   - `ndn://{manager_name}/del-node`
+
+## node add/del 구성
+
+- 이미 동작중인 DIFS 클러스터를 대상으로
+  - Operator 가 manager node 를 선택하고,
+  - 각 노드에서 manager node 로 add 됨을 알림
+- command parameter
+  - from: 삭제 노드 또는 manifest split 노드
+    - add 인 경우: 추가노드에게 자신의 manifest 를 나누어 주어야 함
+    - del 인 경우: 삭제노드를 의미하며 자신의 manifest 를 목적지로 보내야 함
+  - to: 추가 노드 또는 manifest merge 노드
+    - add 인 경우: 추가노드를 의미하여 from 이 저장하고 있던 manifest 중 일부를 저장하여야 함
+    - del 인 경우: manifest merge 노드로서 from 이 저장하고 있던 모든 manifest 를 저장하여야 함
 
 ### _node add/del Interest_ (command parameter)
 
@@ -74,6 +93,16 @@
 - `ndn://{manager_name}/del-node`
   - from: node_name (manifest 제공 노드, 삭제 노드)
   - to: node_name (manifest merge 노드)
+
+---
+
+> ### 정보: keyspace
+> - 적용전) DIFS 클러스터의 참여 노드는 config 를 통하여 클러스터 노드를 파악
+>   - config 의 정보에 따라 각 노드가 hash-range 계산
+>   - manifest 제공 노드를 검색하는데 활용
+> - 적용후) DIFS 클러스터의 manager node 가 hash-range 계산 후 keyspace 파일을 만들고 배포
+>   - 적용전 모델에서 노드의 hash-range 계산 결과를 keyspace 파일로 만드는 것과 같음
+>   - keyspace 파일은 모니터링에도 동일한 파일 활용
 
 ## keyspace file
 
@@ -135,6 +164,11 @@
 
 ![keyspace merge02](https://github.com/uni2u/difs/blob/documents/img/difs21-hashmerge02.png)
 
+---
+
+> ### 주의: 백업노드 구성
+> - 관련 프로세스는 여유가 있는 경우 진행함
+
 ## backup node
 
 ### stored manifest (copy)
@@ -156,6 +190,8 @@
   - 우선 아래 그림과 같이 시계방향으로 복제하는 것을 우선시 함
 
 ![backup](https://github.com/uni2u/difs/blob/documents/img/difs21-backup.png)
+
+---
 
 ## coordination
 
