@@ -78,12 +78,14 @@
   - Operator 가 manager node 를 선택하고,
   - 각 노드에서 manager node 로 add 됨을 알림
 - command parameter
-  - from: 삭제 노드 또는 manifest split 노드
+  - from: 삭제 노드 또는 manifest split 노드 name
     - add 인 경우: 추가노드에게 자신의 manifest 를 나누어 주어야 함
     - del 인 경우: 삭제노드를 의미하며 자신의 manifest 를 목적지로 보내야 함
-  - to: 추가 노드 또는 manifest merge 노드
+  - to: 추가 노드 또는 manifest merge 노드 name
     - add 인 경우: 추가노드를 의미하여 from 이 저장하고 있던 manifest 중 일부를 저장하여야 함
     - del 인 경우: manifest merge 노드로서 from 이 저장하고 있던 모든 manifest 를 저장하여야 함
+- keyspace file 생성
+  - add 및 del _Interest_ 의 command parameter 의 node_name 을 활용 
 
 ### _node add/del Interest_ (command parameter)
 
@@ -112,6 +114,7 @@
 - `keyspace file`
   - 버전을 name 으로 설정
   - DIFS 클러스터의 모든 노드는 동일 버전의 keyspace file 을 가지고 있으며 이를 활용하여 manifest 파일을 저장할 노드를 파악
+    - keyspace file 에는 전체 노드의 name 이 포함되어 있음
   - 해당 파일은 json 형태로 제공되며 추후 모니터링에도 활용
     - `ndn://<common-name>/ringinfo`
       - 모든 노드가 keyspace file 을 가지고 있기 때문에 공통 이름을 활용할 수 있음
