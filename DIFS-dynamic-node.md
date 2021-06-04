@@ -84,8 +84,9 @@
   - to: 추가 노드 또는 manifest merge 노드 name
     - add 인 경우: 추가노드를 의미하여 from 이 저장하고 있던 manifest 중 일부를 저장하여야 함
     - del 인 경우: manifest merge 노드로서 from 이 저장하고 있던 모든 manifest 를 저장하여야 함
-- keyspace file 생성
-  - add 및 del _Interest_ 의 command parameter 의 node_name 을 활용 
+- manager 노드 keyspace file 생성
+  - add 및 del _Interest_ 의 command parameter 에 명시된 node_name 을 활용하여 node_name 구성
+  - add 및 del _Interest_ 의 command parameter 에 명시된 from, to 정보를 활용하여 hash-range 구성 
 
 ### _node add/del Interest_ (command parameter)
 
@@ -142,11 +143,11 @@
   - DIFS 클러스터의 모든 노드는 version announce 관련 _Interest_ 를 통해 keyspace file 의 name 을 비교하고
   - name 이 다른 경우 manager 노드에게 해당 keyspace 파일을 요청
   - manager 노드는 해당 version 의 keyspace 파일로 응답
-- check keyspace: `ndn://{manager_name}/keyspace/check/{(own)_version_num}`
-  - DIFS 클러스터 노드 중 _insert Interest_ 를 수신한 노드는 데이터 패킷을 저장하고
-  - 자신이 가지고 있는 keyspace 파일을 이용하여 manifest 제공 노드를 선택하기전
-  - manager 노드에게 자신이 가진 manifest 파일의 버전을 확인
-  - manager 노드는 바른 버전인 경우 200OK 로 응답하며 다른 버전인 경우 manager 노드가 가진 keyspace 파일로 응답
+- [진행 상황에 따라]~check keyspace: `ndn://{manager_name}/keyspace/check/{(own)_version_num}`~
+  - ~DIFS 클러스터 노드 중 _insert Interest_ 를 수신한 노드는 데이터 패킷을 저장하고~
+  - ~자신이 가지고 있는 keyspace 파일을 이용하여 manifest 제공 노드를 선택하기 전~
+  - ~manager 노드에게 자신이 가진 manifest 파일의 버전을 확인~
+  - ~manager 노드는 바른 버전인 경우 200OK 로 응답하며 다른 버전인 경우 manager 노드가 가진 keyspace 파일로 응답~
 
 ### keyspace split
 
