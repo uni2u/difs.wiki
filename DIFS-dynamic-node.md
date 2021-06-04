@@ -242,6 +242,11 @@
     - 데이터 저장 노드는 manifest 정보를 조합하여 실제 manifest 요청
       - `ndn://{데이터 제공 노드 name}/{manifest_name}`
 
+### 이동 완료된 manifest file
+
+- 이동이 완료된 manifest file 은 일정 시간이 지나면 삭제
+  - 데이터 제공 노드에서 삭제
+
 ---
 
 > ### [5순위] complete
@@ -271,6 +276,13 @@
         - '/rollin' 요청 -> name 해쉬 -> 요청받은 노드의 keyspace 확인 -> 추가/삭제 데이터 저장노드가 keyspace 에 위치함 확인 -> 추가/삭제 데이터 저장 노드에게 manifest 요청
       - 데이터 merge/split 이 완료되기 이전이기 때문에 manifest 를 제공하지 못하는 경우 발생 
         - 추가/삭제 데이터 저장 노드에서 '/rollin' 에 대한 manifest 를 찾을 수 없음
+  - 데이터 입력에 대한 manifest 생성은 최신버전 keyspace 를 활용
+    - manifest 가 새로 생성되면 manifest 저장 노드를 선택하여야 함
+    - 이때, 최신버전의 keyspace 를 활용하여 manifest 저장 노드를 선택 함
+  - 데이터 검색에 대한 manifest 제공노드 검색은 기존버전 keyspace 를 활용
+    - 데이터 검색에 대한 manifest 제공 노드를 선택하여야 함
+    - 이때, manifest 이동이 끝나지 않을 수 있기 때문에 문제가 발생함
+    - 하여 manager_node 로 부터  available 을 받게되면 최신 keyspace 를 대상으로 manifest 노드 검색
 
 ### _available Interest_
 
